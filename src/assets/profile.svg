@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" aria-hidden="true">
+  <defs>
+    <radialGradient id="portGrad" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#fbfaf7" />
+      <stop offset="100%" stop-color="#efecea" />
+    </radialGradient>
+  </defs>
+  <circle cx="200" cy="200" r="200" fill="url(#portGrad)" />
+  <path
+    d="M140 260 Q180 220 220 260 T300 260 L300 340 Q300 380 260 390 L200 390 L140 390 Q100 380 100 340 Z"
+    fill="#0a0a0a"
+    opacity="0.08"
+  />
+  <path
+    d="M150 170 Q200 140 250 170"
+    fill="none"
+    stroke="#0a0a0a"
+    stroke-width="10"
+    stroke-linecap="round"
+    opacity="0.15"
+  />
+  <circle cx="170" cy="155" r="11" fill="#0a0a0a" opacity="0.2" />
+  <circle cx="230" cy="155" r="11" fill="#0a0a0a" opacity="0.2" />
+  <path d="M185 210 Q200 225 215 210" fill="none" stroke="#0a0a0a" stroke-width="7" stroke-linecap="round" opacity="0.25" />
+  <circle cx="200" cy="290" r="55" fill="none" stroke="#7f1d1d" stroke-width="14" stroke-dasharray="60 40" opacity="0.4" />
+  <text x="200" y="260" font-family="Georgia, serif" font-size="110" font-weight="700" fill="#7f1d1d" text-anchor="middle" dy="0.35em" opacity="0.5">K</text>
+</svg>

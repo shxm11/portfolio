@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+    --radius: 1px;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    @apply bg-mist text-ink antialiased selection:bg-blood selection:text-paper;
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 18px;
+    line-height: 1.5;
+    letter-spacing: 0.02em;
+  }
+
+  body,
+  #root,
+  #__next {
+    width: 100%;
+    min-height: 100svh;
+    isolation: isolate;
+  }
+
+  h1, h2, h3, .editorial {
+    font-family: var(--font-sans);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    @apply text-6xl md:text-[5.5rem] leading-[0.9] tracking-tighter;
+    margin: 0;
+  }
+
+  h2 {
+    @apply text-3xl md:text-5xl leading-tight;
+    margin: 0 0 1rem;
+  }
+
+  p {
+    margin: 0 0 1.25rem;
+    color: #4b4640;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    border: none;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    outline: none;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply text-blood uppercase text-xs font-bold tracking-[0.3em] leading-none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .section {
+    @apply relative w-full;
+    padding: clamp(3rem, 8vw, 6rem) 1.5rem;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center rounded-none border-b-2 border-b-blood font-bold text-[0.9rem] tracking-wider uppercase transition-colors duration-300;
+    padding: 0.875rem 1.75rem;
+    border-bottom-color: rgba(127, 29, 29, 0.35);
+  }
+
+  .btn:hover {
+    @apply border-b-blood;
+  }
+
+  .btn-primary {
+    @apply bg-blood text-paper border-b-blood;
+  }
+
+  .btn-outline {
+    @apply text-ink border-b-ink;
+  }
+
+  .reveal {
+    opacity: 0;
+  }
+
+  .reveal-3d {
+    perspective: 1000px;
+  }
+}
+
+@layer utilities {
+  .text-stroke {
+    -webkit-text-stroke: 1px #0a0a0a;
+    color: transparent;
+  }
+
+  .clip-reveal {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+}
