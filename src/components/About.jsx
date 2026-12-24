@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGsap } from '../hooks/useGsap'
 import HangingProfile from './HangingProfile'
 import { Spider } from './ui/Spider'
@@ -17,73 +18,161 @@ const TECH = [
 ]
 
 export default function About() {
+  const sectionRef = useRef(null)
   const columnRef = useRef(null)
+  const webLeftRef = useRef(null)
+  const webRightRef = useRef(null)
+  const eyebrowRef = useRef(null)
   const headingRef = useRef(null)
+  const wrapRef = useRef(null)
+  const frameRef = useRef(null)
   const paraRefs = useRef([])
   const pillRefs = useRef([])
 
   useGsap(() => {
-    // Scroll-triggered entrance reveals
-    gsap.fromTo(
-      headingRef.current,
-      { clipPath: 'inset(0 100% 0 0)' },
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return
+    }
+
+    const swingTween = gsap.fromTo(
+      wrapRef.current,
+      { rotation: -3 },
       {
-        clipPath: 'inset(0)',
-        duration: 1.2,
+        rotation: 3,
+        transformOrigin: 'top center',
+        duration: 5,
         ease: 'sine.inOut',
-        scrollTrigger: {
-          trigger: headingRef.current,
-          start: 'top 85%',
-          toggleActions: 'play none none none',
-        },
+        repeat: -1,
+        yoyo: true,
+        paused: true,
       }
     )
 
-    gsap.fromTo(
-      paraRefs.current,
-      { rotationX: 45, opacity: 0 },
+    const webLeftTween = gsap.to(webLeftRef.current, {
+      rotation: 360,
+      duration: 80,
+      ease: 'none',
+      repeat: -1,
+      paused: true,
+    })
+
+    const webRightTween = gsap.to(webRightRef.current, {
+      rotation: -360,
+      duration: 100,
+      ease: 'none',
+      repeat: -1,
+      paused: true,
+    })
+
+    const glowTween = gsap.fromTo(
+      frameRef.current,
+      { boxShadow: '0 0 10px rgba(127, 29, 29, 0.06)' },
       {
+        boxShadow:
+          '0 0 30px rgba(127, 29, 29, 0.14), 0 0 60px rgba(127, 29, 29, 0.08)',
+        duration: 2,
+        ease: 'sine.inOut',
+        repeat: -1,
+        yoyo: true,
+        paused: true,
+      }
+    )
+
+    const pillTweens = pillRefs.current.map((pill, i) =>
+      gsap.to(pill, {
+        y: -8,
+        repeat: -1,
+        yoyo: true,
+        ease: 'sine.inOut',
+        duration: 1.5 + i * 0.2,
+        delay: i * 0.15,
+        paused: true,
+      })
+    )
+
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: sectionRef.current,
+        start: 'top 65%',
+        toggleActions: 'play none none none',
+      },
+      onComplete: () => {
+        swingTween.play()
+        webLeftTween.play()
+        webRightTween.play()
+        glowTween.play()
+        pillTweens.forEach((t) => t.play())
+      },
+    })
+
+    tl.fromTo(
+      [webLeftRef.current, webRightRef.current],
+      { y: -160, opacity: 0 },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 1.4,
+        ease: 'elastic.out(0.8, 0.5)',
+        stagger: 0.15,
+      }
+    )
+
+    tl.fromTo(
+      eyebrowRef.current,
+      { x: -50, opacity: 0, clipPath: 'inset(0 100% 0 0)' },
+      {
+        x: 0,
+        opacity: 1,
+        clipPath: 'inset(0)',
+        duration: 0.7,
+        ease: 'power3.out',
+      },
+      '-=0.9'
+    )
+
+    tl.fromTo(
+      headingRef.current,
+      { y: 50, opacity: 0, clipPath: 'inset(100% 0 0 0)' },
+      {
+        y: 0,
+        opacity: 1,
+        clipPath: 'inset(0% 0 0 0)',
+        duration: 0.9,
+        ease: 'power3.out',
+      }
+    )
+
+    tl.fromTo(
+      wrapRef.current,
+      { y: -800 },
+      { y: 0, duration: 1.4, ease: 'elastic.out(1, 0.6)' },
+      '-=0.4'
+    )
+
+    tl.fromTo(
+      paraRefs.current,
+      { y: 40, rotationX: -45, opacity: 0, transformOrigin: 'center bottom', transformPerspective: 1000 },
+      {
+        y: 0,
         rotationX: 0,
         opacity: 1,
-        duration: 1,
-        ease: 'sine.inOut',
-        stagger: 0.25,
-        scrollTrigger: {
-          trigger: paraRefs.current[0],
-          start: 'top 85%',
-          toggleActions: 'play none none none',
-        },
+        duration: 0.9,
+        ease: 'back.out(1.2)',
+        stagger: 0.15,
       }
     )
 
-    gsap.fromTo(
+    tl.fromTo(
       pillRefs.current,
-      { scale: 0.7, opacity: 0 },
+      { scale: 0.5, opacity: 0 },
       {
         scale: 1,
         opacity: 1,
         duration: 0.6,
-        ease: 'back.out(1.4)',
-        stagger: 0.08,
-        scrollTrigger: {
-          trigger: pillRefs.current[0],
-          start: 'top 90%',
-          toggleActions: 'play none none none',
-        },
+        ease: 'back.out(1.5)',
+        stagger: 0.1,
       }
     )
-
-    // Ambient floating motion for pills — sine.inOut continuous
-    pillRefs.current.forEach((pill, i) => {
-      gsap.to(pill, {
-        y: -10,
-        repeat: -1,
-        yoyo: true,
-        duration: 3 + i * 0.6,
-        ease: 'sine.inOut',
-        delay: i * 0.5,
-      })
-    })
   })
 
   return (
@@ -91,34 +180,42 @@ export default function About() {
       id="about"
       className="section overflow-hidden"
       aria-labelledby="about-heading"
+      ref={sectionRef}
     >
       <div className="container">
         <div className="grid gap-8 lg:grid-cols-2 lg:gap-16 items-start">
-          <div className="relative flex flex-col items-center" ref={columnRef}>
-            <Web className="absolute -top-16 -left-8 w-64 opacity-20" />
-            <Web className="absolute -top-12 -right-8 w-56 opacity-12 -rotate-60" />
-            <HangingProfile triggerRef={columnRef} />
+          <div
+            className="relative flex flex-col items-center"
+            ref={columnRef}
+          >
+            <div ref={webLeftRef} className="absolute -top-16 -left-8 w-64 pointer-events-none origin-center">
+              <Web className="w-full h-auto" opacity={0.18} />
+            </div>
+            <div ref={webRightRef} className="absolute -top-12 -right-8 w-56 pointer-events-none origin-center">
+              <Web className="w-full h-auto" opacity={0.18} />
+            </div>
+            <HangingProfile wrapRef={wrapRef} frameRef={frameRef} />
           </div>
 
           <div className="space-y-6">
-            <div className="eyebrow">
+            <div ref={eyebrowRef} className="eyebrow">
               <Spider size="14" className="opacity-70" />
               ABOUT ME
             </div>
             <h2
               ref={headingRef}
-              className="h2 italic leading-none clip-reveal"
+              className="h2 italic leading-none"
               id="about-heading"
             >
               Crafting code with intention
             </h2>
-            <p ref={(el) => (paraRefs.current[0] = el)} className="reveal-3d">
+            <p ref={(el) => (paraRefs.current[0] = el)}>
               I&rsquo;m a full-stack developer who treats every interface like a
               product&mdash;considered layout, intentional motion, and code
               that lasts. I enjoy the space where engineering meets editorial
               design.
             </p>
-            <p ref={(el) => (paraRefs.current[1] = el)} className="reveal-3d">
+            <p ref={(el) => (paraRefs.current[1] = el)}>
               Currently focused on React, GSAP-driven experiences, and
               accessible, performant front-end systems. Always learning,
               always shipping.
