@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { useGsap, EASE, revealText, reveal3D, revealStagger, floatNode } from '../hooks/useMotion'
-import heroImg from '../assets/hero.png'
+import baseHero from '../assets/image-2-DS0sMyr7.png'
+import maskHero from '../assets/image-1-fYP2o7gg.png'
 import { Web } from './ui/Web'
 import { Spider } from './ui/Spider'
 import { MouseFollower } from './ui/MouseFollower'
@@ -126,7 +127,7 @@ export default function Hero() {
           <img
             key={i}
             ref={(el) => (imgLayers.current[i] = el)}
-            src={heroImg}
+            src={baseHero}
             alt=""
             className={`absolute mix-blend-multiply ${i % 2 === 0 ? 'grayscale' : ''} object-cover opacity-40`}
             style={{
@@ -147,15 +148,15 @@ export default function Hero() {
       <div className="relative z-10 w-full min-h-[100svh] flex flex-col justify-center items-center px-6 text-center">
         <div className="relative w-full max-w-4xl">
           <img
-            src={heroImg}
+            src={baseHero}
             alt=""
             className="w-full h-auto block opacity-85"
             style={{ width: '60vw', maxWidth: 560 }}
           />
           <img
-            src={heroImg}
+            src={maskHero}
             alt=""
-            className="absolute inset-0 w-full h-full object-cover grayscale"
+            className="absolute inset-0 w-full h-full object-cover opacity-85"
             style={{
               width: '60vw',
               maxWidth: 560,

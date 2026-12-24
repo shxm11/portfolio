@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import gsap from 'gsap'
 import { useGsap, EASE, revealText, revealStagger, floatNode } from '../hooks/useMotion'
+import SpiderWebBackground from './ui/SpiderWebBackground'
 
 const PROJECTS = [
   {
@@ -85,8 +86,9 @@ export default function Work() {
   })
 
   return (
-    <section id="work" className="section" aria-labelledby="work-heading">
-      <div className="container">
+    <section id="work" className="section relative overflow-hidden" aria-labelledby="work-heading">
+      <SpiderWebBackground />
+      <div className="container relative z-10">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-14">
           <div>
             <div ref={eyebrowRef} className="eyebrow mb-2">SELECTED WORK</div>
