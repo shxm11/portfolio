@@ -1,4 +1,4 @@
-import profileImg from '../assets/image-2-DS0sMyr7.png'
+import profileImg from '../assets/profile.png'
 
 export default function HangingProfile({ wrapRef, frameRef }) {
   return (
