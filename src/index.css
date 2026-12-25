@@ -105,13 +105,61 @@
   }
 
   .btn {
-    @apply inline-flex items-center justify-center rounded-none border-b-2 border-b-blood font-bold text-[0.9rem] tracking-wider uppercase transition-colors duration-300;
+    @apply inline-flex items-center justify-center rounded-none border-b-2 border-b-blood font-bold text-[0.9rem] tracking-wider uppercase;
     padding: 0.875rem 1.75rem;
     border-bottom-color: rgba(127, 29, 29, 0.35);
+    transition: translate 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease-out, background-color 200ms ease-out, color 200ms ease-out;
   }
 
   .btn:hover {
     @apply border-b-blood;
+  }
+
+  @media (hover: hover) {
+    .btn:hover {
+      translate: 0 -2px;
+      box-shadow: 0 10px 24px -12px rgba(127, 29, 29, 0.45);
+    }
+  }
+
+  .btn:active {
+    translate: 0 0;
+    box-shadow: 0 4px 12px -8px rgba(127, 29, 29, 0.35);
+  }
+
+  .btn:focus-visible {
+    outline: 2px solid #7f1d1d;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn {
+      transition: border-color 200ms ease-out, background-color 200ms ease-out, color 200ms ease-out;
+    }
+    .btn:hover,
+    .btn:active {
+      translate: none;
+      box-shadow: none;
+    }
+  }
+
+  .profile-frame {
+    transition: scale 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  @media (hover: hover) {
+    .profile-frame:hover {
+      scale: 1.03;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .profile-frame {
+      transition: none;
+    }
+    .profile-frame:hover {
+      scale: 1;
+    }
   }
 
   .btn-primary {

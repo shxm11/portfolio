@@ -8,13 +8,15 @@ import { Web } from './ui/Web'
 
 const TECH = [
   'React',
-  'Tailwind CSS',
-  'GSAP',
-  'ScrollTrigger',
-  'Node.js',
-  'TypeScript',
   'Next.js',
-  'Figma',
+  'Java',
+  'Spring Boot',
+  'Python',
+  'Django',
+  'PostgreSQL',
+  'Docker',
+  'LangChain',
+  'LangGraph',
 ]
 
 export default function About() {
@@ -78,17 +80,17 @@ export default function About() {
       }
     )
 
-    const pillTweens = pillRefs.current.map((pill, i) =>
-      gsap.to(pill, {
-        y: -8,
-        repeat: -1,
-        yoyo: true,
-        ease: 'sine.inOut',
-        duration: 1.5 + i * 0.2,
-        delay: i * 0.15,
-        paused: true,
-      })
-    )
+const pillTweens = pillRefs.current.map((pill, i) =>
+  gsap.to(pill, {
+    y: -6,
+    repeat: -1,
+    yoyo: true,
+    ease: 'sine.inOut',
+    duration: gsap.utils.random(1.6, 2.4),
+    delay: gsap.utils.random(0, 0.8),
+    paused: true,
+  })
+)
 
     const tl = gsap.timeline({
       scrollTrigger: {
@@ -162,17 +164,18 @@ export default function About() {
       }
     )
 
-    tl.fromTo(
-      pillRefs.current,
-      { scale: 0.5, opacity: 0 },
-      {
-        scale: 1,
-        opacity: 1,
-        duration: 0.6,
-        ease: 'back.out(1.5)',
-        stagger: 0.1,
-      }
-    )
+tl.fromTo(
+  pillRefs.current,
+  { scale: 0.5, opacity: 0, y: 20 },
+  {
+    scale: 1,
+    opacity: 1,
+    y: 0,
+    duration: 0.6,
+    ease: 'back.out(1.5)',
+    stagger: 0.1,
+  }
+)
   })
 
   return (
@@ -229,7 +232,7 @@ export default function About() {
                   <span
                     key={tech}
                     ref={ref}
-                    className="rounded-none border border-line bg-paper/80 px-3 py-1 text-xs font-medium tracking-wide uppercase backdrop-blur"
+                    className="tech-pill cursor-default select-none rounded-full border border-blood/25 bg-paper px-4 py-1.5 text-[0.7rem] font-bold tracking-wider uppercase text-ink shadow-sm transition-[background-color,color,border-color,box-shadow] duration-300 ease-out hover:border-blood hover:bg-blood hover:text-paper hover:shadow-[0_6px_18px_rgba(127,29,29,0.25)]"
                   >
                     {tech}
                   </span>

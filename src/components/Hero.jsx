@@ -16,6 +16,9 @@ export default function Hero() {
   const ctaRefs = useRef([])
 
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return
+    }
     const root = document.documentElement
     const onMove = (e) => {
       root.style.setProperty('--mx', `${e.clientX}px`)
@@ -183,8 +186,6 @@ export default function Hero() {
               ref={(el) => (ctaRefs.current[0] = el)}
               href="#work"
               className="btn btn-primary"
-              onMouseEnter={() => gsap.to(el.current, { scale: 1.05, duration: 0.2, ease: EASE.sine })}
-              onMouseLeave={() => gsap.to(el.current, { scale: 1, duration: 0.2, ease: EASE.sine })}
             >
               View Work
             </a>
@@ -192,8 +193,6 @@ export default function Hero() {
               ref={(el) => (ctaRefs.current[1] = el)}
               href="#contact"
               className="btn btn-outline"
-              onMouseEnter={() => gsap.to(el.current, { scale: 1.05, duration: 0.2, ease: EASE.sine })}
-              onMouseLeave={() => gsap.to(el.current, { scale: 1, duration: 0.2, ease: EASE.sine })}
             >
               Contact
             </a>

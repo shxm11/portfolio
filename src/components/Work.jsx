@@ -96,15 +96,13 @@ export default function Work() {
               Things I&rsquo;ve built
             </h2>
           </div>
-          <a
-            ref={btnRef}
-            href="#contact"
-            className="btn btn-outline self-start lg:self-center"
-            onMouseEnter={(e) => gsap.to(e.currentTarget, { scale: 1.04, duration: 0.2, ease: EASE.sine })}
-            onMouseLeave={(e) => gsap.to(e.currentTarget, { scale: 1, duration: 0.2, ease: EASE.sine })}
-          >
-            New project
-          </a>
+            <a
+              ref={btnRef}
+              href="#contact"
+              className="btn btn-outline self-start lg:self-center"
+            >
+              New project
+            </a>
         </div>
 
         <div className="grid gap-8 lg:grid-cols-3" data-work>
