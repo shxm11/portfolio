@@ -1,15 +1,18 @@
 import { useRef } from 'react'
 import gsap from 'gsap'
-import { useGsap, EASE, revealStagger } from '../hooks/useMotion'
+import { useGsap, revealStagger } from '../hooks/useMotion'
 
 export default function Footer() {
   const lineRef = useRef(null)
   const spacerRef = useRef(null)
 
   useGsap(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return
+    }
     revealStagger(
       [lineRef.current, spacerRef.current],
-      { duration: 0.8, stagger: 0.2, from: { opacity: 0, y: 14 } }
+      { duration: 0.8, stagger: 0.2, from: { opacity: 0, y: 14 }, scrollTrigger: { trigger: lineRef.current, start: 'top 95%', toggleActions: 'play none none none' } }
     )
   })
 

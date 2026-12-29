@@ -18,7 +18,7 @@ export function useGsap(init) {
   }, [])
 }
 
-export function revealText(node, { duration = 1.2, delay = 0 } = {}) {
+export function revealText(node, { duration = 1.2, delay = 0, scrollTrigger } = {}) {
   return gsap.fromTo(
     node,
     { clipPath: 'inset(0 100% 0 0)' },
@@ -27,6 +27,7 @@ export function revealText(node, { duration = 1.2, delay = 0 } = {}) {
       duration,
       ease: EASE.expo,
       delay,
+      ...(scrollTrigger ? { scrollTrigger } : {}),
     }
   )
 }
@@ -47,7 +48,7 @@ export function reveal3D(nodes, { duration = 0.9, stagger = 0.2, delay = 0 } = {
   )
 }
 
-export function revealStagger(nodes, { duration = 0.7, stagger = 0.1, delay = 0, from = { opacity: 0, y: 20 } } = {}) {
+export function revealStagger(nodes, { duration = 0.7, stagger = 0.1, delay = 0, from = { opacity: 0, y: 20 }, scrollTrigger } = {}) {
   return gsap.fromTo(
     nodes,
     from,
@@ -58,6 +59,7 @@ export function revealStagger(nodes, { duration = 0.7, stagger = 0.1, delay = 0,
       ease: EASE.sine,
       stagger,
       delay,
+      ...(scrollTrigger ? { scrollTrigger } : {}),
     }
   )
 }

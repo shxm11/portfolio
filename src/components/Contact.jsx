@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import gsap from 'gsap'
-import { useGsap, EASE, revealText, revealStagger, floatNode } from '../hooks/useMotion'
+import { useGsap, EASE, revealText, revealStagger } from '../hooks/useMotion'
 
 export default function Contact() {
   const eyebrowRef = useRef(null)
@@ -9,14 +9,15 @@ export default function Contact() {
   const linkRef = useRef(null)
 
   useGsap(() => {
-    revealText(eyebrowRef.current, { duration: 1, delay: 0.1 })
-    revealText(headingRef.current, { duration: 1.2, delay: 0.25 })
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return
+    }
+    revealText(eyebrowRef.current, { duration: 1, delay: 0.1, scrollTrigger: { trigger: headingRef.current, start: 'top 80%', toggleActions: 'play none none none' } })
+    revealText(headingRef.current, { duration: 1.2, delay: 0.25, scrollTrigger: { trigger: headingRef.current, start: 'top 80%', toggleActions: 'play none none none' } })
     revealStagger(
       [descRef.current, linkRef.current],
-      { duration: 0.8, stagger: 0.2, delay: 0.45, from: { opacity: 0, y: 18 } }
+      { duration: 0.8, stagger: 0.2, delay: 0.45, from: { opacity: 0, y: 18 }, scrollTrigger: { trigger: headingRef.current, start: 'top 80%', toggleActions: 'play none none none' } }
     )
-
-    floatNode(linkRef.current, { duration: 4, delay: 0, y: -6 })
   })
 
   return (

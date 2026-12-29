@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
-import { useGsap, EASE, revealText, reveal3D, revealStagger, floatNode } from '../hooks/useMotion'
+import { useGsap, EASE, floatNode } from '../hooks/useMotion'
 import baseHero from '../assets/hero-unmasked.png'
 import maskHero from '../assets/hero-mask.png'
 import { Web } from './ui/Web'
@@ -29,6 +29,10 @@ export default function Hero() {
   }, [])
 
   useGsap(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      gsap.set(wrapRef.current, { opacity: 1 })
+      return
+    }
     // Entrance timeline — separate from ambient
     const tl = gsap.timeline()
 
@@ -79,9 +83,8 @@ export default function Hero() {
     )
     tl.fromTo(
       imgLayers.current,
-      { y: 30, opacity: 0, scale: 0.94 },
+      { opacity: 0, scale: 0.94 },
       {
-        y: 0,
         opacity: 1,
         scale: 1,
         duration: 1.3,
@@ -94,6 +97,9 @@ export default function Hero() {
 
   // Ambient parallax on image layers — continuous, separate from entrance
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return
+    }
     const onMove = (e) => {
       const x = (e.clientX / window.innerWidth - 0.5) * 18
       const y = (e.clientY / window.innerHeight - 0.5) * 18
@@ -104,16 +110,22 @@ export default function Hero() {
           y: y * strength,
           duration: 1.6,
           ease: EASE.sine,
-          overwrite: true,
+          overwrite: 'auto',
         })
       })
     }
     window.addEventListener('mousemove', onMove)
-    return () => window.removeEventListener('mousemove', onMove)
+    return () => {
+      window.removeEventListener('mousemove', onMove)
+      imgLayers.current.forEach((layer) => gsap.killTweensOf(layer))
+    }
   }, [])
 
   // Ambient float on decorative webs
   useGsap(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return
+    }
     document.querySelectorAll('.hero-web').forEach((web, i) => {
       floatNode(web, { duration: 5 + i * 1.5, delay: i * 0.7, y: -14 })
     })
@@ -144,9 +156,9 @@ export default function Hero() {
         ))}
       </div>
 
-      <Web className="hero-web absolute -top-24 -left-24 w-80 opacity-10 rotate-45" />
-      <Web className="hero-web absolute -top-20 -right-20 w-64 opacity-8 -rotate-45" />
-      <Web className="hero-web absolute bottom-32 left-1/2 w-96 opacity-6 rotate-90" />
+      <Web className="hero-web absolute -top-24 -left-24 w-80 rotate-45" opacity={0.1} />
+      <Web className="hero-web absolute -top-20 -right-20 w-64 -rotate-45" opacity={0.08} />
+      <Web className="hero-web absolute bottom-32 left-1/2 w-96 rotate-90" opacity={0.06} />
 
       <div className="relative z-10 w-full min-h-[100svh] flex flex-col justify-center items-center px-6 text-center">
         <div className="relative w-full max-w-4xl">

@@ -12,14 +12,17 @@ export default function Nav() {
   const navRef = useRef(null)
 
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return
+    }
     let lastScrollY = window.scrollY
     const onScroll = () => {
       const y = window.scrollY
       const dir = y > lastScrollY ? 'down' : 'up'
       if (dir === 'down' && y > 60) {
-        gsap.to(navRef.current, { y: -60, duration: 0.25, ease: 'sine.inOut' })
+        gsap.to(navRef.current, { y: -60, duration: 0.25, ease: 'sine.inOut', overwrite: true })
       } else if (dir === 'up') {
-        gsap.to(navRef.current, { y: 0, duration: 0.25, ease: 'sine.inOut' })
+        gsap.to(navRef.current, { y: 0, duration: 0.25, ease: 'sine.inOut', overwrite: true })
       }
       lastScrollY = y > 0 ? y : 0
     }

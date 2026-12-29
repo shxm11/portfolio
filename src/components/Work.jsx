@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import gsap from 'gsap'
-import { useGsap, EASE, revealText, revealStagger, floatNode } from '../hooks/useMotion'
+import { useGsap, EASE, revealText, revealStagger } from '../hooks/useMotion'
 import SpiderWebBackground from './ui/SpiderWebBackground'
 
 const PROJECTS = [
@@ -49,12 +49,15 @@ export default function Work() {
   const cardRefs = useRef([])
 
   useGsap(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return
+    }
     // Section entrance — staggered reveals on scroll
-    revealText(eyebrowRef.current, { duration: 1, delay: 0.1 })
-    revealText(headingRef.current, { duration: 1.2, delay: 0.25 })
+    revealText(eyebrowRef.current, { duration: 1, delay: 0.1, scrollTrigger: { trigger: headingRef.current, start: 'top 82%', toggleActions: 'play none none none' } })
+    revealText(headingRef.current, { duration: 1.2, delay: 0.25, scrollTrigger: { trigger: headingRef.current, start: 'top 82%', toggleActions: 'play none none none' } })
     revealStagger(
       [btnRef.current],
-      { duration: 0.7, delay: 0.45, from: { opacity: 0, y: 18 } }
+      { duration: 0.7, delay: 0.45, from: { opacity: 0, y: 18 }, scrollTrigger: { trigger: headingRef.current, start: 'top 82%', toggleActions: 'play none none none' } }
     )
 
     // Staggered card reveals on scroll
@@ -75,14 +78,6 @@ export default function Work() {
         },
       }
     )
-
-    // Ambient float on each card image
-    cardRefs.current.forEach((card, i) => {
-      const img = card.querySelector('svg')
-      if (img) {
-        floatNode(img, { duration: 5 + i * 0.8, delay: i * 0.4, y: -10 })
-      }
-    })
   })
 
   return (
@@ -96,13 +91,13 @@ export default function Work() {
               Things I&rsquo;ve built
             </h2>
           </div>
-            <a
-              ref={btnRef}
-              href="#contact"
-              className="btn btn-outline self-start lg:self-center"
-            >
-              New project
-            </a>
+          <a
+            ref={btnRef}
+            href="#contact"
+            className="btn btn-outline self-start lg:self-center"
+          >
+            New project
+          </a>
         </div>
 
         <div className="grid gap-8 lg:grid-cols-3" data-work>
