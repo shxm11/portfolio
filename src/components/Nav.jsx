@@ -21,7 +21,7 @@ export default function Nav() {
 
   return (
     <nav
-      className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 border-b relative ${scrolled ? 'bg-black/90 backdrop-blur-md border-red-900/50 py-3 shadow-[0_4px_30px_rgba(220,38,38,0.15)]' : 'bg-transparent border-transparent py-5'}`}
+      className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 border-b ${scrolled ? 'bg-black/90 backdrop-blur-md border-red-900/50 py-3 shadow-[0_4px_30px_rgba(220,38,38,0.15)]' : 'bg-transparent border-transparent py-5'}`}
       aria-label="Main navigation"
     >
       <div className="max-w-7xl mx-auto px-6 md:px-12 flex items-center justify-between">

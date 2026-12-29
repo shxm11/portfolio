@@ -128,10 +128,10 @@ export default function Hero() {
   const renderTrack = () => (
     <Fragment>
       <div className="flex items-center h-full w-max">
-        {[0, 1, 2].map(() => (
-          <div key="track-copy" className="flex items-center h-full shrink-0">
+        {[0, 1, 2].map((copy) => (
+          <div key={copy} className="flex items-center h-full shrink-0">
             {MARQUEE_ITEMS.map((text, i) => (
-              <Fragment key={text}>
+              <Fragment key={`${copy}-${i}`}>
                 <span className="marquee-text mx-3 sm:mx-4 md:mx-6 text-sm md:text-base lg:text-xl font-black uppercase italic tracking-widest whitespace-nowrap shrink-0 drop-shadow-sm">
                   {text}
                 </span>
