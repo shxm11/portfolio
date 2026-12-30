@@ -1,8 +1,8 @@
 import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import webImg from '../assets/web1-770H2sSx.png'
-import hangSpidey from '../assets/spydy_hang-Cac1gK30.png'
+import webImg from '../assets/web1.webp'
+import hangSpidey from '../assets/spydy_hang.webp'
 gsap.registerPlugin(ScrollTrigger)
 
 const SKILLS = [
@@ -57,11 +57,11 @@ export default function Skills() {
   return (
     <section id="skills" ref={sectionRef} className="relative w-full bg-white text-gray-900 py-16 px-6 md:px-16 lg:px-24 flex flex-col items-center justify-center overflow-hidden border-t border-gray-100">
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden z-0">
-        <img ref={bgWebRef} src={webImg} alt="" aria-hidden="true" className="w-[600px] h-[600px] md:w-[800px] md:h-[800px] object-contain opacity-[0.04] mix-blend-multiply" />
+        <img ref={bgWebRef} src={webImg} alt="" aria-hidden="true" loading="lazy" decoding="async" className="w-[600px] h-[600px] md:w-[800px] md:h-[800px] object-contain opacity-[0.04] mix-blend-multiply" />
       </div>
       <div ref={hangRef} className="absolute top-0 right-8 md:right-16 z-30 pointer-events-none flex flex-col items-center origin-top">
         <div className="w-[2px] h-16 md:h-24 bg-gradient-to-b from-transparent to-gray-400 opacity-60" />
-        <img src={hangSpidey} alt="Hanging Spider-Man" className="w-28 md:w-40 h-auto object-contain drop-shadow-lg -mt-2" />
+        <img src={hangSpidey} alt="Hanging Spider-Man" loading="lazy" decoding="async" className="w-28 md:w-40 h-auto object-contain drop-shadow-lg -mt-2" />
       </div>
       <div ref={headingRef} className="flex flex-col items-center text-center mb-10 z-10">
         <span className="text-[#a31515] font-bold uppercase text-[10px] md:text-xs tracking-[0.2em] mb-2">Arsenal &amp; Expertise</span>

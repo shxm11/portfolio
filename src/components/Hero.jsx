@@ -1,9 +1,9 @@
 import { useEffect, useLayoutEffect, useRef, Fragment } from 'react'
 import gsap from 'gsap'
-import bottomLayer from '../assets/hero-unmasked.png'
-import topMask from '../assets/hero-mask.png'
-import webImg from '../assets/web1-770H2sSx.png'
-import spiderImg from '../assets/spydy-DLbFrGCQ.png'
+import bottomLayer from '../assets/hero-unmasked.webp'
+import topMask from '../assets/hero-mask.webp'
+import webImg from '../assets/web1.webp'
+import spiderImg from '../assets/spydy.webp'
 
 const MARQUEE_ITEMS = ['FRONTEND DEVELOPMENT', 'UI/UX DESIGN', 'GSAP ANIMATIONS', 'REACT NATIVE', 'FULL STACK ENGINEER']
 
@@ -139,6 +139,7 @@ export default function Hero() {
                   src={i % 2 === 0 ? spiderImg : webImg}
                   alt=""
                   aria-hidden="true"
+                  decoding="async"
                   className="mx-3 sm:mx-4 md:mx-6 h-5 sm:h-6 md:h-8 lg:h-10 w-auto object-contain shrink-0 drop-shadow-md"
                 />
               </Fragment>
@@ -152,17 +153,19 @@ export default function Hero() {
   return (
     <Fragment>
       <section ref={heroRef} className="relative w-full h-screen overflow-hidden flex items-center justify-center cursor-crosshair">
-        <img src={bottomLayer} alt="Bottom Identity Layer" className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none z-10" />
-        <img ref={maskRef} src={topMask} alt="Top Mask Layer" className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none z-20" />
+        <img src={bottomLayer} alt="Bottom Identity Layer" decoding="async" fetchPriority="high" className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none z-10" />
+        <img ref={maskRef} src={topMask} alt="Top Mask Layer" decoding="async" className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none z-20" />
         <div ref={websRef} className="absolute inset-0 pointer-events-none z-[25] overflow-hidden">
           <img
             src={webImg}
             alt="Spider Web Top"
+            decoding="async"
             className="absolute top-0 left-0 w-44 h-44 sm:w-64 sm:h-64 md:w-[400px] md:h-[400px] object-contain opacity-40 sm:opacity-50 [translate:-25%_-25%] mix-blend-multiply"
           />
           <img
             src={webImg}
             alt="Spider Web Bottom"
+            decoding="async"
             className="absolute bottom-0 right-0 w-52 h-52 sm:w-72 sm:h-72 md:w-[500px] md:h-[500px] object-contain opacity-40 sm:opacity-50 [translate:25%_25%] mix-blend-multiply"
           />
         </div>

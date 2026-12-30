@@ -1,9 +1,9 @@
 import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import webImg from '../assets/web1-770H2sSx.png'
-import spiderImg from '../assets/spydy-DLbFrGCQ.png'
-import profileImg from '../assets/profile.png'
+import webImg from '../assets/web1.webp'
+import spiderImg from '../assets/spydy.webp'
+import profileImg from '../assets/profile.webp'
 gsap.registerPlugin(ScrollTrigger)
 
 const TECH = ['React', 'Next.js', 'Python', 'Django', 'Java', 'Spring Boot', 'PostgreSQL', 'Docker', 'LangChain', 'LangGraph']
@@ -85,17 +85,17 @@ export default function About() {
     <section id="about" ref={sectionRef} className="relative w-full min-h-screen bg-gray-50 text-gray-900 py-24 flex items-center justify-center overflow-hidden">
       <div ref={leftWebRef} className="absolute top-[-50px] left-[-5%] md:left-[2%] flex flex-col items-center pointer-events-none z-0">
         <div className="w-[1px] h-[250px] md:h-[350px] bg-gradient-to-b from-transparent to-gray-300" />
-        <img src={webImg} alt="" aria-hidden="true" className="bg-web-left w-64 h-64 md:w-96 md:h-96 object-contain -mt-12 opacity-[0.12] mix-blend-multiply" />
+        <img src={webImg} alt="" aria-hidden="true" loading="lazy" decoding="async" className="bg-web-left w-64 h-64 md:w-96 md:h-96 object-contain -mt-12 opacity-[0.12] mix-blend-multiply" />
       </div>
       <div ref={rightWebRef} className="absolute top-[-50px] right-[-5%] md:right-[2%] flex flex-col items-center pointer-events-none z-0">
         <div className="w-[1px] h-[200px] md:h-[300px] bg-gradient-to-b from-transparent to-gray-300" />
-        <img src={webImg} alt="" aria-hidden="true" className="bg-web-right w-56 h-56 md:w-80 md:h-80 object-contain -mt-10 opacity-[0.12] mix-blend-multiply" />
+        <img src={webImg} alt="" aria-hidden="true" loading="lazy" decoding="async" className="bg-web-right w-56 h-56 md:w-80 md:h-80 object-contain -mt-10 opacity-[0.12] mix-blend-multiply" />
       </div>
       <div className="w-full mx-auto px-6 md:px-12 lg:px-24 flex flex-col-reverse lg:flex-row items-center lg:items-start gap-12 lg:gap-20 z-10 relative">
         <div className="flex-1 flex flex-col gap-6 mt-10 lg:mt-0 relative z-20">
           <div className="overflow-hidden">
             <span ref={eyebrowRef} className="inline-flex items-center gap-2 text-[#a31515] font-bold uppercase text-xs md:text-sm tracking-[0.2em]">
-              <img src={spiderImg} alt="" aria-hidden="true" className="w-5 h-5 object-contain drop-shadow-sm" />
+              <img src={spiderImg} alt="" aria-hidden="true" loading="lazy" decoding="async" className="w-5 h-5 object-contain drop-shadow-sm" />
               Behind the Mask
             </span>
           </div>
@@ -118,7 +118,7 @@ export default function About() {
           <div ref={hangingGroupRef} className="flex flex-col items-center z-30 group">
             <div className="w-[2px] h-[200px] md:h-[350px] bg-gradient-to-b from-transparent via-[#a31515]/60 to-[#a31515]" />
             <div className="glow-frame relative w-64 h-64 md:w-[340px] md:h-[340px] rounded-full border-[6px] border-[#a31515] p-2 bg-white shadow-2xl transition-transform duration-500 group-hover:scale-105">
-              <img src={profileImg} alt="Shamkumar Naicker Profile" className="w-full h-full object-cover rounded-full grayscale hover:grayscale-0 transition-all duration-700" />
+              <img src={profileImg} alt="Shamkumar Naicker Profile" loading="lazy" decoding="async" className="w-full h-full object-cover rounded-full grayscale hover:grayscale-0 transition-all duration-700" />
             </div>
           </div>
         </div>
