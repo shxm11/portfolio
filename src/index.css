@@ -19,7 +19,7 @@
   --step-lead: clamp(1rem, 0.95rem + 0.3vw, 1.125rem);
   --step-card: clamp(1.125rem, 1rem + 0.6vw, 1.375rem);
   --step-section: clamp(2.5rem, 1.8rem + 4vw, 4.75rem);
-  --step-hero: clamp(3.1rem, 1.8rem + 7vw, 7.25rem);
+  --step-hero: clamp(2.6rem, 4.5vw, 4.5rem);
 }
 @media (min-width: 768px) {
   :root {

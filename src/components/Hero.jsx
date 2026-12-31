@@ -7,7 +7,39 @@ import spiderImg from '../assets/spydy.webp'
 
 const MARQUEE_ITEMS = ['FULL STACK DEVELOPMENT', 'REACT · NEXT.JS', 'PYTHON · DJANGO', 'JAVA · SPRING BOOT', 'LANGGRAPH AGENTS']
 
-const TITLE_LINES = ['SHAMKUMAR', 'NAICKER.']
+const TITLE_LINES = ['SHAMKUMAR', 'NAICKER']
+
+const SPIDER = '#c8102e'
+const SPIDER_DARK = '#8c0a1e'
+const NAICKER_COLOR = '#101014'
+
+const WEB_PATTERN = (
+  <svg
+    width="100%"
+    height="100%"
+    viewBox="0 0 120 120"
+    fill="none"
+    stroke={SPIDER_DARK}
+    strokeWidth="0.6"
+    strokeLinecap="round"
+    className="opacity-40 pointer-events-none select-none"
+    aria-hidden="true"
+  >
+    {/* radial spokes from center */}
+    <line x1="60" y1="60" x2="60" y2="8" />
+    <line x1="60" y1="60" x2="112" y2="60" />
+    <line x1="60" y1="60" x2="60" y2="112" />
+    <line x1="60" y1="60" x2="8" y2="60" />
+    <line x1="60" y1="60" x2="92" y2="28" />
+    <line x1="60" y1="60" x2="28" y2="92" />
+    <line x1="60" y1="60" x2="92" y2="92" />
+    <line x1="60" y1="60" x2="28" y2="28" />
+  {/* curved rings */}
+  <circle cx="60" cy="60" r="24" />
+  <circle cx="60" cy="60" r="48" />
+  <circle cx="60" cy="60" r="90" />
+  </svg>
+)
 
 export default function Hero() {
   const [hintVisible, setHintVisible] = useState(true)
@@ -21,10 +53,13 @@ export default function Hero() {
   const titleRef = useRef(null)
   const leadRef = useRef(null)
   const ctaRef = useRef(null)
+  const hangRef = useRef(null)
   const topTrackRef = useRef(null)
   const bottomTrackRef = useRef(null)
   const topMarqueeTween = useRef(null)
   const bottomMarqueeTween = useRef(null)
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -83,8 +118,8 @@ export default function Hero() {
 
   useLayoutEffect(() => {
     const ctx = gsap.context(() => {
-      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      if (reduce) {
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      if (prefersReduced) {
         gsap.set(bottomTrackRef.current, { x: '-50%' })
         return
       }
@@ -95,19 +130,14 @@ export default function Hero() {
         { opacity: 0, scale: 0.5 },
         { opacity: 0.5, scale: 1, duration: 1.4, stagger: 0.25, ease: 'power2.out' }
       )
+        .fromTo(titleRef.current, { y: -140, opacity: 0 }, { y: 0, opacity: 1, duration: 0.85, ease: 'power2.inOut' }, 0)
         .fromTo(eyebrowRef.current, { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5 }, 0.15)
-        .fromTo(
-          '.hero-letter',
-          { yPercent: 60, opacity: 0, filter: 'blur(8px)' },
-          { yPercent: 0, opacity: 1, filter: 'blur(0px)', duration: 0.6, stagger: 0.025 },
-          0.25
-        )
-        .fromTo(leadRef.current, { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5 }, '-=0.45')
+        .fromTo(leadRef.current, { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5 }, 0.45)
         .fromTo(
           ctaRef.current.children,
           { y: 16, opacity: 0 },
           { y: 0, opacity: 1, duration: 0.5, stagger: 0.08 },
-          '-=0.3'
+          0.6
         )
 
       gsap.to(websRef.current.children, { rotation: 360, duration: 120, repeat: -1, ease: 'none' })
@@ -161,7 +191,10 @@ export default function Hero() {
 
   return (
     <Fragment>
-      <section ref={heroRef} className="relative w-full h-screen overflow-hidden flex items-center justify-center cursor-crosshair">
+      <section
+        ref={heroRef}
+        className="relative w-full h-screen overflow-hidden flex items-center justify-center cursor-crosshair touch-action-pan-y"
+      >
         <img src={bottomLayer} alt="Bottom Identity Layer" decoding="async" fetchPriority="high" className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none z-10" />
         <img ref={maskRef} src={topMask} alt="Top Mask Layer" decoding="async" className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none z-20" />
         <div ref={websRef} className="absolute inset-0 pointer-events-none z-[25] overflow-hidden">
@@ -184,35 +217,49 @@ export default function Hero() {
         />
         <div className="absolute inset-0 z-30 flex items-center pointer-events-none">
           <div className="shell grid-12 w-full">
-            <div className="col-span-4 md:col-span-10 lg:col-span-8 flex flex-col gap-3 drop-shadow-md">
+            <div className="col-span-4 md:col-span-9 lg:col-span-7 flex flex-col gap-3 drop-shadow-md">
               <span ref={eyebrowRef} className="type-label text-spider">
                 Your Friendly Neighborhood Engineer
               </span>
-              <h1
-                ref={titleRef}
-                aria-label="Shamkumar Naicker."
-                className="type-hero text-ink"
-                style={{ textShadow: '4px 4px 0px #c8102e, 7px 7px 0px #8c0a1e' }}
-              >
-                {TITLE_LINES.map((line) => (
-                  <span key={line} aria-hidden="true" className="block whitespace-nowrap">
-                    {line.split('').map((ch, i) => (
-                      <span key={i} className="hero-letter inline-block">{ch}</span>
-                    ))}
-                  </span>
-                ))}
-              </h1>
+              <div ref={hangRef} className="relative self-start">
+                <h1
+                  ref={titleRef}
+                  aria-label="Shamkumar Naicker"
+                  className="type-hero relative"
+                >
+                  {TITLE_LINES.map((line, li) => (
+                    <span key={line} aria-hidden="true" className="block whitespace-nowrap relative">
+                      {li === 0 && (
+                        <span className="absolute inset-0 z-10">{WEB_PATTERN}</span>
+                      )}
+                      {line.split('').map((ch, i) => (
+                        <span
+                          key={i}
+                          className="hero-letter inline-block"
+                          style={{
+                            color: li === 0 ? SPIDER : NAICKER_COLOR,
+                            WebkitTextStroke: li === 0 ? 'none' : `1px ${SPIDER}`,
+                            textStroke: li === 0 ? 'none' : `1px ${SPIDER}`,
+                          }}
+                        >
+                          {ch}
+                        </span>
+                      ))}
+                    </span>
+                  ))}
+                </h1>
+              </div>
               <p ref={leadRef} className="type-lead text-ink/70 font-medium max-w-[46ch] mt-1">
                 Software developer &amp; MCA student building reliable web apps, clean APIs and AI workflows.
               </p>
               <div ref={ctaRef} className="flex flex-wrap items-center gap-4 mt-6 pointer-events-auto">
-                <button
-                  type="button"
+                <a
+                  href="#projects"
                   onClick={() => document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' })}
-                  className="relative overflow-hidden bg-spider hover:bg-spider-dark text-white px-8 py-3 rounded-lg type-button transition-all duration-300 hover:[translate:0_-4px] hover:shadow-[0_10px_20px_rgba(14,13,18,0.22)] cursor-pointer border border-spider"
+                  className="min-h-[44px] type-button inline-flex items-center gap-4 px-7 py-3 text-spider hover:text-[#8c0a1e] underline decoration-spider/25 underline-offset-[6px] hover:underline-offset-[4px] hover:decoration-spider transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-spider focus-visible:ring-offset-2 focus-visible:ring-offset-paper cursor-pointer"
                 >
                   Explore Projects
-                </button>
+                </a>
                 <a
                   href="/Shamkumar_Naicker_Resume.pdf"
                   download
@@ -229,8 +276,8 @@ export default function Hero() {
             </a>
             </div>
           </div>
+          </div>
         </div>
-      </div>
         {hintVisible && canHover && (
           <div className="pointer-events-none absolute bottom-6 left-1/2 -translate-x-1/2 z-30 hidden md:flex items-center gap-2 bg-ink/90 text-paper border border-white/15 backdrop-blur-sm type-label px-4 py-2 rounded-full shadow-[0_8px_20px_rgba(14,13,18,0.25)]">
             <span className="w-1.5 h-1.5 rounded-full bg-spider motion-safe:animate-pulse" />

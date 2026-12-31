@@ -77,7 +77,7 @@ export default function Nav() {
   return (
     <nav
       className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 border-b ${
-        scrolled ? 'bg-ink/95 backdrop-blur-md border-spider/40 py-3' : 'bg-paper/85 backdrop-blur-md border-ink/10 py-5'
+        scrolled ? 'bg-ink/95 backdrop-blur-md border-spider/40 py-3' : 'bg-transparent border-transparent py-5'
       }`}
       aria-label="Main navigation"
     >
