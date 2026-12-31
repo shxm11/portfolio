@@ -2,16 +2,157 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --shell-max: 1360px;
+  --shell-pad: 20px;
+  --col-gap: 16px;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 3rem;
+  --space-6: 6rem;
+  --step-label: 0.6875rem;
+  --step-tag: 0.6875rem;
+  --step-small: 0.875rem;
+  --step-body: 1rem;
+  --step-lead: clamp(1rem, 0.95rem + 0.3vw, 1.125rem);
+  --step-card: clamp(1.125rem, 1rem + 0.6vw, 1.375rem);
+  --step-section: clamp(2.5rem, 1.8rem + 4vw, 4.75rem);
+  --step-hero: clamp(3.1rem, 1.8rem + 7vw, 7.25rem);
+}
+@media (min-width: 768px) {
+  :root {
+    --shell-pad: 48px;
+    --col-gap: 24px;
+  }
+}
+@media (min-width: 1024px) {
+  :root {
+    --shell-pad: 72px;
+  }
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
+    scrollbar-color: #0e0d12 #eae2d3;
+    scrollbar-width: thin;
   }
   body {
-    @apply bg-white font-sans text-gray-900 antialiased;
+    background-color: #f4efe6;
+    color: #0e0d12;
+    font-family: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     margin: 0;
     overflow-x: hidden;
   }
   button {
     font: inherit;
+  }
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #eae2d3;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #0e0d12;
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #c8102e;
+  }
+  ::selection {
+    background: #c8102e;
+    color: #ffffff;
+  }
+  :focus-visible {
+    outline: 2px solid #c8102e;
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .bg-halftone {
+    background-image: radial-gradient(rgba(14,13,18,0.14) 1px, transparent 1px);
+    background-size: 14px 14px;
+  }
+  .bg-halftone-red {
+    background-image: radial-gradient(rgba(200,16,46,0.16) 1px, transparent 1px);
+    background-size: 14px 14px;
+  }
+}
+
+@layer components {
+  .shell {
+    width: 100%;
+    max-width: var(--shell-max);
+    margin-inline: auto;
+    padding-inline: var(--shell-pad);
+  }
+  .grid-12 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--col-gap);
+  }
+  @media (min-width: 768px) {
+    .grid-12 {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+  }
+  .type-hero {
+    font-family: 'Anton', Impact, sans-serif;
+    font-size: var(--step-hero);
+    line-height: 0.92;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+  }
+  .type-section {
+    font-family: 'Anton', Impact, sans-serif;
+    font-size: var(--step-section);
+    line-height: 0.95;
+    letter-spacing: -0.005em;
+    text-transform: uppercase;
+  }
+  .type-lead {
+    font-size: var(--step-lead);
+    line-height: 1.6;
+  }
+  .type-body {
+    font-size: var(--step-body);
+    line-height: 1.6;
+  }
+  .type-small {
+    font-size: var(--step-small);
+    line-height: 1.55;
+  }
+  .type-card {
+    font-size: var(--step-card);
+    line-height: 1.15;
+  }
+  .type-label {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: var(--step-label);
+    line-height: 1.4;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+  .type-tag {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-size: var(--step-tag);
+    line-height: 1.2;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+  .type-button {
+    font-size: 0.8125rem;
+    line-height: 1;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 700;
   }
 }

@@ -2,15 +2,12 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import webImg from '../assets/web1.webp'
-import hangSpidey from '../assets/spydy_hang.webp'
-import spiderImg from '../assets/spydy.webp'
 gsap.registerPlugin(ScrollTrigger)
 
 const WEB3FORMS_ACCESS_KEY = '3d8dbcf3-412b-4213-bf3a-8be0c30593e7'
 
 const CONTACT_INFO = [
   { label: 'Email', value: 'shamnaicker10@gmail.com', href: 'mailto:shamnaicker10@gmail.com' },
-  { label: 'Phone', value: '+91 95793 25583', href: 'tel:+919579325583' },
   { label: 'LinkedIn', value: 'Shamkumar Naicker', href: 'https://www.linkedin.com/in/shamkumar-naicker-95304521a/', external: true },
   { label: 'GitHub', value: '@shxm11', href: 'https://github.com/shxm11/', external: true },
 ]
@@ -18,12 +15,7 @@ const CONTACT_INFO = [
 const INFO_ICONS = {
   Email: (
     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 8l9 6 9-6M5 6h14a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2z" />
-    </svg>
-  ),
-  Phone: (
-    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 5a2 2 0 012-2h3.5a1 1 0 01.96.72l1.2 4a1 1 0 01-.4 1.1l-1.4 1a12 12 0 005.6 5.6l1-1.4a1 1 0 011.1-.4l4 1.2a1 1 0 01.72.96V19a2 2 0 01-2 2H8a3 3 0 01-3-3V5z" />
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 8l9 6 9-6M5 6h14a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 012-2z" />
     </svg>
   ),
   LinkedIn: (
@@ -47,7 +39,6 @@ export default function Contact() {
   const headingRef = useRef(null)
   const bgWebRef = useRef(null)
   const cardRef = useRef(null)
-  const hangRef = useRef(null)
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -115,81 +106,81 @@ export default function Contact() {
         )
 
       gsap.to(bgWebRef.current, { scale: 1.15, opacity: 0.06, repeat: -1, yoyo: true, duration: 4.5, ease: 'sine.inOut' })
-      gsap.to(hangRef.current, { rotation: 8, transformOrigin: 'top center', repeat: -1, yoyo: true, duration: 2, ease: 'sine.inOut' })
     }, sectionRef)
     return () => ctx.revert()
   }, [])
 
   return (
-    <section id="contact" ref={sectionRef} className="relative w-full bg-white text-gray-900 py-16 px-6 md:px-16 lg:px-24 flex flex-col items-center justify-center overflow-hidden border-t border-gray-100">
+    <section id="contact" ref={sectionRef} className="relative w-full bg-paper text-ink py-16 overflow-hidden border-t border-ink/10">
       <div className="absolute bottom-0 left-0 pointer-events-none overflow-hidden z-0">
         <img ref={bgWebRef} src={webImg} alt="" aria-hidden="true" loading="lazy" decoding="async" className="w-[500px] h-[500px] md:w-[700px] md:h-[700px] object-contain opacity-[0.04] mix-blend-multiply [translate:-25%_25%]" />
       </div>
-      <div ref={hangRef} className="absolute top-0 right-8 md:right-20 z-30 pointer-events-none flex flex-col items-center origin-top">
-        <div className="w-[2px] h-24 md:h-36 bg-gradient-to-b from-transparent to-gray-400 opacity-60" />
-        <img src={hangSpidey} alt="Hanging Spider-Man" loading="lazy" decoding="async" className="w-40 md:w-60 h-auto object-contain drop-shadow-2xl -mt-2" />
-      </div>
-      <div ref={headingRef} className="flex flex-col items-center text-center mb-10 z-10">
-        <span className="text-[#a31515] font-bold uppercase text-[10px] md:text-xs tracking-[0.2em] mb-2 flex items-center gap-1.5">
-          <img src={spiderImg} alt="" aria-hidden="true" loading="lazy" decoding="async" className="w-4 h-4 object-contain" />
-          Get In Touch
-        </span>
-        <h2 className="text-3xl md:text-5xl font-black tracking-tighter uppercase italic text-gray-900" style={{ textShadow: '2px 2px 0px #fca5a5' }}>CONTACT.</h2>
-        <div className="w-12 h-1 bg-[#a31515] mt-2 rounded-full" />
-      </div>
+      <div className="shell relative z-10 w-full flex flex-col">
+        <div ref={headingRef} className="flex flex-col items-start text-left mb-10">
+          <span className="type-label text-spider mb-2 flex items-center gap-2">
+            <span className="text-ink/65">04</span>
+            <span className="w-5 h-px bg-ink/25" />
+            Get In Touch
+          </span>
+          <h2 className="type-section text-ink" style={{ textShadow: '2px 2px 0px #f3b7be' }}>CONTACT.</h2>
+          <div className="w-12 h-1 bg-spider mt-3 rounded-full" />
+        </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full max-w-2xl mb-6 z-10">
-        {CONTACT_INFO.map((item) => (
-          <a
-            key={item.label}
-            href={item.href}
-            {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-            className="group flex items-center gap-3 bg-gray-50/90 border border-gray-200 rounded-xl p-4 min-w-0 transition-all duration-300 hover:border-[#a31515] hover:shadow-[0_8px_20px_rgba(163,21,21,0.15)] hover:[translate:0_-2px] focus-visible:ring-2 focus-visible:ring-[#a31515] focus-visible:outline-none"
-          >
-            <span className="w-9 h-9 shrink-0 rounded-lg bg-[#a31515]/10 text-[#a31515] flex items-center justify-center transition-colors duration-300 group-hover:bg-[#a31515] group-hover:text-white">{INFO_ICONS[item.label]}</span>
-            <span className="flex flex-col min-w-0">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-gray-500">{item.label}</span>
-              <span className="text-sm font-semibold text-gray-900 break-words leading-snug">{item.value}</span>
-            </span>
-          </a>
-        ))}
-      </div>
+        <div className="grid-12 w-full mb-6">
+          {CONTACT_INFO.map((item) => (
+            <a
+              key={item.label}
+              href={item.href}
+              {...(item.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+              className="col-span-4 md:col-span-4 group flex items-center gap-3 bg-white/80 border border-ink/15 rounded-xl p-4 min-w-0 transition-all duration-300 hover:border-spider hover:shadow-[0_8px_20px_rgba(14,13,18,0.22)] hover:[translate:0_-2px] focus-visible:ring-2 focus-visible:ring-spider focus-visible:outline-none"
+            >
+              <span className="w-9 h-9 shrink-0 rounded-lg bg-spider/10 text-spider flex items-center justify-center transition-colors duration-300 group-hover:bg-spider group-hover:text-white">{INFO_ICONS[item.label]}</span>
+              <span className="flex flex-col min-w-0">
+                <span className="type-label text-spider">{item.label}</span>
+                <span className="text-sm font-semibold text-ink break-words leading-snug">{item.value}</span>
+              </span>
+            </a>
+          ))}
+        </div>
 
-      <div ref={cardRef} className="w-full max-w-2xl bg-gray-50/90 backdrop-blur-sm border border-gray-200 p-8 rounded-2xl shadow-sm relative z-10">
-        {status === 'success' ? (
-          <div aria-live="polite" className="py-12 flex flex-col items-center text-center">
-            <div className="w-12 h-12 bg-[#a31515] text-white rounded-full flex items-center justify-center text-xl font-black mb-4 shadow-md animate-bounce">✓</div>
-            <h3 className="text-xl font-black uppercase tracking-tight text-gray-900 mb-2">Message Sent!</h3>
-            <p className="text-sm text-gray-600 font-medium">Thanks for reaching out. I'll get back to you shortly.</p>
-          </div>
-        ) : (
-          <form onSubmit={handleSubmit} className="flex flex-col gap-5">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div className="flex flex-col gap-1.5">
-                <label htmlFor="contact-name" className="text-xs font-bold uppercase tracking-wider text-gray-600">Your Name</label>
-                <input id="contact-name" name="name" required type="text" value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} placeholder="Your name" className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-sm font-medium focus:outline-none focus:border-[#a31515] focus:ring-1 focus:ring-[#a31515] transition-all" />
+        <div className="grid-12 w-full">
+          <div ref={cardRef} className="col-span-4 md:col-span-12 lg:col-span-8 lg:col-start-3 bg-white/80 backdrop-blur-sm border border-ink/15 p-8 rounded-2xl shadow-sm relative z-10">
+            {status === 'success' ? (
+              <div aria-live="polite" className="py-12 flex flex-col items-center text-center">
+                <div className="w-12 h-12 bg-spider text-white rounded-full flex items-center justify-center text-xl font-black mb-4 shadow-md animate-bounce">✓</div>
+                <h3 className="type-card text-ink mb-2">Message Sent!</h3>
+                <p className="type-small text-ink/70 font-medium">Thanks for reaching out. I'll get back to you shortly.</p>
               </div>
-              <div className="flex flex-col gap-1.5">
-                <label htmlFor="contact-email" className="text-xs font-bold uppercase tracking-wider text-gray-600">Your Email</label>
-                <input id="contact-email" name="email" required type="email" value={form.email} onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))} placeholder="you@example.com" className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-sm font-medium focus:outline-none focus:border-[#a31515] focus:ring-1 focus:ring-[#a31515] transition-all" />
-              </div>
-            </div>
-            <div className="flex flex-col gap-1.5">
-              <label htmlFor="contact-message" className="text-xs font-bold uppercase tracking-wider text-gray-600">Message</label>
-              <textarea id="contact-message" name="message" required rows="4" value={form.message} onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))} placeholder="Tell me about your project or opportunity..." className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl text-sm font-medium focus:outline-none focus:border-[#a31515] focus:ring-1 focus:ring-[#a31515] transition-all resize-none" />
-            </div>
-            <input type="checkbox" name="botcheck" className="hidden" style={{ display: 'none' }} tabIndex={-1} autoComplete="off" />
-            <button type="submit" disabled={status === 'sending'} className="w-full bg-[#a31515] hover:bg-[#7a0f0f] text-white py-3.5 rounded-xl font-bold uppercase text-xs tracking-widest transition-all duration-300 shadow-[0_4px_15px_rgba(163,21,21,0.3)] hover:shadow-[0_6px_20px_rgba(163,21,21,0.5)] cursor-pointer mt-2 disabled:opacity-60 disabled:cursor-not-allowed">
-              {status === 'sending' ? 'Sending...' : 'Send Message'}
-            </button>
-            {status === 'error' && (
-              <div aria-live="polite" className="text-xs font-semibold text-[#a31515]">
-                {errorMsg}{' '}
-                <a href="mailto:shamnaicker10@gmail.com" className="underline">shamnaicker10@gmail.com</a>
-              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="flex flex-col gap-1.5">
+                    <label htmlFor="contact-name" className="type-label text-ink/65">Your Name</label>
+                    <input id="contact-name" name="name" required type="text" value={form.name} onChange={(e) => setForm((f) => ({ ...f, name: e.target.value }))} placeholder="Your name" className="w-full px-4 py-3 bg-white border border-ink/15 rounded-xl text-sm font-medium focus:outline-none focus:border-spider focus:ring-1 focus:ring-spider placeholder:text-ink/50 transition-all" />
+                  </div>
+                  <div className="flex flex-col gap-1.5">
+                    <label htmlFor="contact-email" className="type-label text-ink/65">Your Email</label>
+                    <input id="contact-email" name="email" required type="email" value={form.email} onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))} placeholder="you@example.com" className="w-full px-4 py-3 bg-white border border-ink/15 rounded-xl text-sm font-medium focus:outline-none focus:border-spider focus:ring-1 focus:ring-spider placeholder:text-ink/50 transition-all" />
+                  </div>
+                </div>
+                <div className="flex flex-col gap-1.5">
+                  <label htmlFor="contact-message" className="type-label text-ink/65">Message</label>
+                  <textarea id="contact-message" name="message" required rows="4" value={form.message} onChange={(e) => setForm((f) => ({ ...f, message: e.target.value }))} placeholder="Tell me about your project or opportunity..." className="w-full px-4 py-3 bg-white border border-ink/15 rounded-xl text-sm font-medium focus:outline-none focus:border-spider focus:ring-1 focus:ring-spider placeholder:text-ink/50 transition-all resize-none" />
+                </div>
+                <input type="checkbox" name="botcheck" className="hidden" style={{ display: 'none' }} tabIndex={-1} autoComplete="off" />
+                <button type="submit" disabled={status === 'sending'} className="w-full bg-spider hover:bg-spider-dark text-white py-3.5 rounded-xl type-button transition-all duration-300 shadow-[0_4px_15px_rgba(14,13,18,0.18)] hover:shadow-[0_6px_20px_rgba(14,13,18,0.22)] cursor-pointer mt-2 disabled:opacity-60 disabled:cursor-not-allowed">
+                  {status === 'sending' ? 'Sending...' : 'Send Message'}
+                </button>
+                {status === 'error' && (
+                  <div aria-live="polite" className="type-small text-spider">
+                    {errorMsg}{' '}
+                    <a href="mailto:shamnaicker10@gmail.com" className="underline">shamnaicker10@gmail.com</a>
+                  </div>
+                )}
+              </form>
             )}
-          </form>
-        )}
+          </div>
+        </div>
       </div>
     </section>
   )
